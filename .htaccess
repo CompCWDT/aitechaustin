@@ -1,0 +1,36 @@
+# aitechaustin.com — static pre-rendered build (see CLAUDE.md)
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RedirectMatch 404 ^/(_src|_tools|\.github)(/|$)
+<FilesMatch "\.(md|py|mjs|json|lock)$|^\.">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# HTTPS + non-www in one hop (www and non-www were both indexed)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://aitechaustin.com/$1 [R=301,L]
+
+# Section pages always end in a slash
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+
+# /company/<slug> and /jobs/<slug> -> pre-rendered .html files (URLs stay without .html)
+RewriteRule ^(company|jobs)/([a-z0-9-]+)/$ /$1/$2 [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^((?:company|jobs)/[a-z0-9-]+)$ /$1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, s-maxage=604800, max-age=0"
+  <If "%{REQUEST_URI} =~ m#^/assets/.*$#">
+    Header set Cache-Control "public, max-age=604800"
+  </If>
+</IfModule>

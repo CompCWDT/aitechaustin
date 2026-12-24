@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aitechaustin.com/sitemap.xml

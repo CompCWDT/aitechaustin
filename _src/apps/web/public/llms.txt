@@ -1,0 +1,9 @@
+## Pages
+- [AI Companies in Austin | 190+ Company Directory - AItechAustin.com](/aicompanieshub): Explore 190+ AI companies in Austin, Texas. From enterprise giants like Google and Oracle to innovative startups. Find AI consulting, software, and technology companies.
+- [AI Consulting Companies in Austin | Expert AI Services - AItechAustin.com](/aiconsultingcompanies): Find AI consulting companies in Austin, Texas. Expert firms providing AI strategy, implementation, and custom ML development services.
+- [AI Jobs in Austin | Machine Learning & Data Science Careers - AItechAustin.com](/aijobshub): Discover AI job opportunities in Austin, Texas. Explore roles in machine learning, data science, NLP, and AI engineering with competitive salaries.
+- [AI Salary Guide Austin | ML Engineer & Data Scientist Salaries - AItechAustin.com](/aisalary): Explore AI salary ranges in Austin, Texas. Comprehensive compensation data for machine learning engineers, data scientists, NLP engineers, and AI product managers.
+- [AI Software Companies in Austin | AI Development Firms - AItechAustin.com](/aisoftwarecompanies): Discover AI software companies in Austin, Texas. Leading firms building AI-powered applications, platforms, and development tools.
+- [Austin AI Directory | Complete Company Listings - AItechAustin.com](/austinaidirectory): Browse the complete directory of AI companies in Austin, Texas. Search and filter 190+ companies by category, location, and services.
+- [Top AI Companies in Austin | Leading AI Innovators - AItechAustin.com](/topaicompanies): Discover the top AI companies in Austin, Texas. Featuring Google AI, Oracle AI, Dell Technologies, Cloudflare, and other leading innovators in artificial intelligence.
+- [Why Austin is an AI Hub | Tech Ecosystem Advantages - AItechAustin.com](/whyaustinaihub): Discover why Austin has become a major AI hub. Explore the advantages of building an AI career or company in Austin, Texas.
