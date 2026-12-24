@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
+import SourceNote from '@/components/SourceNote.jsx';
 import { getFeaturedJobs } from '@/data/jobs.js';
 
 function AIJobsHubPage() {
@@ -20,7 +21,7 @@ function AIJobsHubPage() {
       title: 'Salary Guide',
       description: 'Explore salary ranges and compensation data for AI roles in Austin.',
       link: '/ai-salary-austin/',
-      badge: '$127k - $214k'
+      badge: 'Official BLS pay data'
     }
   ];
 
@@ -183,7 +184,7 @@ function AIJobsHubPage() {
                       </div>
                       <div>
                         <div className="font-medium mb-1">Competitive compensation</div>
-                        <div className="text-sm text-muted-foreground">Average AI engineer salary of $142,000 with strong benefits</div>
+                        <div className="text-sm text-muted-foreground">Software developers average $143,630 a year in the Austin metro (BLS, May 2025)</div>
                       </div>
                     </li>
                     <li className="flex items-start gap-3">
@@ -192,7 +193,7 @@ function AIJobsHubPage() {
                       </div>
                       <div>
                         <div className="font-medium mb-1">Growing opportunities</div>
-                        <div className="text-sm text-muted-foreground">2,847 open AI positions across 190+ companies</div>
+                        <div className="text-sm text-muted-foreground">83,500 computer and math jobs in the Austin metro (BLS, May 2025)</div>
                       </div>
                     </li>
                     <li className="flex items-start gap-3">
@@ -222,23 +223,23 @@ function AIJobsHubPage() {
                 >
                   <Card className="p-6">
                     <TrendingUp className="h-8 w-8 text-primary mb-3" />
-                    <div className="text-3xl font-bold text-primary mb-2">47.2%</div>
-                    <div className="text-sm text-muted-foreground">Job growth rate</div>
+                    <div className="text-3xl font-bold text-primary mb-2">+36%</div>
+                    <div className="text-sm text-muted-foreground">Austin computer &amp; math jobs, 2018–2025 (BLS)</div>
                   </Card>
                   <Card className="p-6">
                     <Briefcase className="h-8 w-8 text-primary mb-3" />
-                    <div className="text-3xl font-bold text-primary mb-2">2,847</div>
-                    <div className="text-sm text-muted-foreground">Open positions</div>
+                    <div className="text-3xl font-bold text-primary mb-2">83,500</div>
+                    <div className="text-sm text-muted-foreground">Computer &amp; math jobs, Austin metro (BLS)</div>
                   </Card>
                   <Card className="p-6">
                     <DollarSign className="h-8 w-8 text-primary mb-3" />
-                    <div className="text-3xl font-bold text-primary mb-2">$142k</div>
-                    <div className="text-sm text-muted-foreground">Average salary</div>
+                    <div className="text-3xl font-bold text-primary mb-2">$143.6k</div>
+                    <div className="text-sm text-muted-foreground">Software developer avg. pay, Austin (BLS)</div>
                   </Card>
                   <Card className="p-6">
                     <TrendingUp className="h-8 w-8 text-primary mb-3" />
-                    <div className="text-3xl font-bold text-primary mb-2">190+</div>
-                    <div className="text-sm text-muted-foreground">Hiring companies</div>
+                    <div className="text-3xl font-bold text-primary mb-2">150+</div>
+                    <div className="text-sm text-muted-foreground">AI companies in our directory</div>
                   </Card>
                 </motion.div>
               </div>
@@ -248,7 +249,7 @@ function AIJobsHubPage() {
           <section className="py-16 bg-muted/30">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
               <div className="max-w-3xl mx-auto text-center">
-                <h2 className="text-2xl md:text-3xl font-semibold mb-4">Explore hiring companies</h2>
+                <h2 className="text-2xl md:text-3xl font-semibold mb-4">Explore Austin AI companies</h2>
                 <p className="text-muted-foreground mb-8">
                   Discover the companies building Austin's AI ecosystem and their open positions.
                 </p>
@@ -265,6 +266,7 @@ function AIJobsHubPage() {
           </section>
         </main>
 
+        <SourceNote />
         <Footer />
       </div>
     </>

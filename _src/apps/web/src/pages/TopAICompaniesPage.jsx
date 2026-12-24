@@ -75,9 +75,6 @@ function TopAICompaniesPage() {
                           <div className="flex-1">
                             <div className="flex items-center gap-3 mb-2">
                               <CardTitle className="text-2xl">{company.name}</CardTitle>
-                              {company.hiringStatus && (
-                                <Badge className="bg-green-500/10 text-green-700 border-green-500/20">Hiring</Badge>
-                              )}
                             </div>
                             <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
                               <div className="flex items-center gap-1">
@@ -128,7 +125,7 @@ function TopAICompaniesPage() {
               <div className="max-w-3xl mx-auto text-center">
                 <h2 className="text-2xl md:text-3xl font-semibold mb-4">Explore more companies</h2>
                 <p className="text-muted-foreground mb-8">
-                  Browse the full directory of 190+ AI companies or explore by category.
+                  Browse the full directory of 150+ AI companies or explore by category.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                   <Button asChild>

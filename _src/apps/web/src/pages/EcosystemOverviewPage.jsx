@@ -8,13 +8,14 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
+import SourceNote from '@/components/SourceNote.jsx';
 
 function EcosystemOverviewPage() {
   const stats = [
-    { icon: Building2, label: 'AI Companies', value: '190+', description: 'From enterprise to startups' },
-    { icon: Briefcase, label: 'Job Openings', value: '2,847', description: 'Across all AI disciplines' },
-    { icon: TrendingUp, label: 'Growth Rate', value: '47.2%', description: 'Year-over-year expansion' },
-    { icon: Users, label: 'AI Professionals', value: '12.4k', description: 'Working in Austin' }
+    { icon: Building2, label: 'AI Companies', value: '150+', description: 'Listed in our directory' },
+    { icon: Briefcase, label: 'Computer & Math Jobs', value: '83,500', description: 'Austin metro, May 2025 (BLS)' },
+    { icon: TrendingUp, label: 'Job Growth', value: '+36%', description: 'Computer & math jobs, 2018–2025 (BLS)' },
+    { icon: Users, label: 'Data Scientists', value: '3,730', description: 'Austin metro, May 2025 (BLS)' }
   ];
 
   const jsonLd = {
@@ -132,7 +133,7 @@ function EcosystemOverviewPage() {
                   <div>
                     <h3 className="text-xl font-semibold mb-4">Talent pipeline</h3>
                     <p className="text-muted-foreground leading-relaxed mb-4">
-                      The University of Texas at Austin produces strong AI talent through its computer science and engineering programs. Combined with professionals relocating from other tech hubs, Austin maintains a robust talent pool of 12,400+ AI professionals.
+                      The University of Texas at Austin produces strong AI talent through its computer science and engineering programs. Combined with professionals relocating from other tech hubs, the Austin metro had 31,960 software developers and 3,730 data scientists in May 2025 (BLS).
                     </p>
                     <Button asChild variant="outline">
                       <Link to="/ai-jobs-austin/">Explore Careers</Link>
@@ -222,6 +223,7 @@ function EcosystemOverviewPage() {
           </section>
         </main>
 
+        <SourceNote />
         <Footer />
       </div>
     </>

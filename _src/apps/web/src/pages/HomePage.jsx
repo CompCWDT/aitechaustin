@@ -8,15 +8,16 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
+import SourceNote from '@/components/SourceNote.jsx';
 
 function HomePage() {
   const hubs = [
     {
       icon: Building2,
       title: 'AI Companies',
-      description: 'Explore 190+ AI companies building the future in Austin, from enterprise giants to innovative startups.',
+      description: 'Explore 150+ AI companies building the future in Austin, from enterprise giants to innovative startups.',
       link: '/ai-companies-austin/',
-      stats: '190+ Companies',
+      stats: '150+ Companies',
       color: 'text-primary'
     },
     {
@@ -24,7 +25,7 @@ function HomePage() {
       title: 'AI Jobs',
       description: 'Discover career opportunities across machine learning, data science, and AI engineering roles.',
       link: '/ai-jobs-austin/',
-      stats: '50+ Job Roles',
+      stats: '5 Job Profiles',
       color: 'text-secondary'
     },
     {
@@ -32,16 +33,16 @@ function HomePage() {
       title: 'Ecosystem',
       description: 'Understand Austin\'s AI landscape, growth metrics, and why the city is becoming a major AI hub.',
       link: '/ai-tech-austin-overview/',
-      stats: '47.2% Growth',
+      stats: '83,500 tech jobs',
       color: 'text-accent'
     }
   ];
 
   const stats = [
-    { label: 'AI Companies', value: '190+', icon: Building2 },
-    { label: 'Job Openings', value: '2,847', icon: Briefcase },
-    { label: 'Average Salary', value: '$142k', icon: TrendingUp },
-    { label: 'Tech Professionals', value: '12.4k', icon: Users }
+    { label: 'AI Companies Listed', value: '150+', icon: Building2 },
+    { label: 'Computer & Math Jobs (BLS)', value: '83,500', icon: Briefcase },
+    { label: 'Software Developer Avg. Pay (BLS)', value: '$143.6k', icon: TrendingUp },
+    { label: 'Data Scientist Avg. Pay (BLS)', value: '$126.8k', icon: Users }
   ];
 
   const jsonLd = {
@@ -67,11 +68,11 @@ function HomePage() {
     <>
       <Helmet>
         <title>AItechAustin.com - Austin's AI Ecosystem Guide | Companies, Jobs & Insights</title>
-        <meta name="description" content="Discover Austin's thriving AI ecosystem. Explore 190+ AI companies, 50+ job roles, salary guides, and industry growth insights. Your complete guide to AI in Austin, Texas." />
+        <meta name="description" content="Discover Austin's thriving AI ecosystem. Explore 150+ AI companies, 5 AI job profiles, salary guides, and industry growth insights. Your complete guide to AI in Austin, Texas." />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col overflow-x-clip">
         <Header />
 
         <main className="flex-1">
@@ -204,7 +205,7 @@ function HomePage() {
                     Why Austin is becoming an AI powerhouse
                   </h2>
                   <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                    Austin's AI ecosystem has grown 47.2% over the past two years, attracting major tech companies and innovative startups. The city offers a unique combination of technical talent, business-friendly environment, and quality of life.
+                    Computer and math jobs in the Austin metro grew from 61,460 in May 2018 to 83,500 in May 2025 (BLS), attracting major tech companies and innovative startups. The city offers a unique combination of technical talent, business-friendly environment, and quality of life.
                   </p>
                   <ul className="space-y-4 mb-8">
                     <li className="flex items-start gap-3">
@@ -213,7 +214,7 @@ function HomePage() {
                       </div>
                       <div>
                         <div className="font-medium mb-1">Growing tech talent pool</div>
-                        <div className="text-sm text-muted-foreground">12,400+ AI professionals and expanding university programs</div>
+                        <div className="text-sm text-muted-foreground">83,500 computer and math jobs: 6.5% of local employment vs. 3.4% nationally (BLS, May 2025)</div>
                       </div>
                     </li>
                     <li className="flex items-start gap-3">
@@ -222,7 +223,7 @@ function HomePage() {
                       </div>
                       <div>
                         <div className="font-medium mb-1">Major company presence</div>
-                        <div className="text-sm text-muted-foreground">Google, Oracle, Dell, and 190+ AI companies call Austin home</div>
+                        <div className="text-sm text-muted-foreground">Google, Oracle, Dell, and 150+ AI companies call Austin home</div>
                       </div>
                     </li>
                     <li className="flex items-start gap-3">
@@ -231,7 +232,7 @@ function HomePage() {
                       </div>
                       <div>
                         <div className="font-medium mb-1">Competitive salaries</div>
-                        <div className="text-sm text-muted-foreground">Average AI engineer salary of $142,000 with lower cost of living</div>
+                        <div className="text-sm text-muted-foreground">Software developers average $143,630 a year in the Austin metro (BLS, May 2025)</div>
                       </div>
                     </li>
                   </ul>
@@ -250,21 +251,21 @@ function HomePage() {
                   transition={{ duration: 0.5 }}
                   className="grid grid-cols-2 gap-4"
                 >
-                  <Card className="p-6">
-                    <div className="text-3xl font-bold text-primary mb-2">47.2%</div>
-                    <div className="text-sm text-muted-foreground">Ecosystem growth rate</div>
+                  <Card className="p-4 sm:p-6 min-w-0">
+                    <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">+36%</div>
+                    <div className="text-sm text-muted-foreground">Austin computer &amp; math jobs, 2018–2025 (BLS)</div>
                   </Card>
-                  <Card className="p-6">
-                    <div className="text-3xl font-bold text-primary mb-2">190+</div>
+                  <Card className="p-4 sm:p-6 min-w-0">
+                    <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">150+</div>
                     <div className="text-sm text-muted-foreground">AI companies</div>
                   </Card>
-                  <Card className="p-6">
-                    <div className="text-3xl font-bold text-primary mb-2">$142k</div>
-                    <div className="text-sm text-muted-foreground">Average salary</div>
+                  <Card className="p-4 sm:p-6 min-w-0">
+                    <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">$143.6k</div>
+                    <div className="text-sm text-muted-foreground">Software developer avg. pay, Austin (BLS)</div>
                   </Card>
-                  <Card className="p-6">
-                    <div className="text-3xl font-bold text-primary mb-2">2,847</div>
-                    <div className="text-sm text-muted-foreground">Open positions</div>
+                  <Card className="p-4 sm:p-6 min-w-0">
+                    <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">83,500</div>
+                    <div className="text-sm text-muted-foreground">Computer &amp; math jobs, Austin metro (BLS)</div>
                   </Card>
                 </motion.div>
               </div>
@@ -299,6 +300,7 @@ function HomePage() {
           </section>
         </main>
 
+        <SourceNote />
         <Footer />
       </div>
     </>

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
+import SourceNote from '@/components/SourceNote.jsx';
 import { jobs } from '@/data/jobs.js';
 
 function AISalaryPage() {
@@ -23,7 +24,7 @@ function AISalaryPage() {
     <>
       <Helmet>
         <title>AI Salary Guide Austin | ML Engineer & Data Scientist Salaries - AItechAustin.com</title>
-        <meta name="description" content="Explore AI salary ranges in Austin, Texas. Comprehensive compensation data for machine learning engineers, data scientists, NLP engineers, and AI product managers." />
+        <meta name="description" content="Average pay for AI-related roles in Austin, Texas, from official Bureau of Labor Statistics data: software developers $143,630, data scientists $126,830, research scientists $144,400 (May 2025)." />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
@@ -57,7 +58,7 @@ function AISalaryPage() {
 
           <section className="py-20">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-              <h2 className="text-2xl md:text-3xl font-semibold mb-8">Salary ranges by role</h2>
+              <h2 className="text-2xl md:text-3xl font-semibold mb-8">Average pay by role</h2>
 
               <div className="space-y-6">
                 {jobs.map((job, index) => (
@@ -78,7 +79,7 @@ function AISalaryPage() {
                               <span>{job.salaryRange}</span>
                             </div>
                             <CardDescription className="text-base leading-relaxed">
-                              Based on market data from {job.hiringCompanies.length} companies currently hiring for this role in Austin.
+                              {job.blsOccupation ? `Average (mean) annual wage for ${job.blsOccupation} in the Austin metro, May 2025, from the Bureau of Labor Statistics. BLS doesn't track AI titles separately, so this is the closest official occupation.` : 'The Bureau of Labor Statistics has no occupation that closely matches this role, so we don\'t show a figure.'}
                             </CardDescription>
                           </div>
                           <Button asChild>
@@ -99,9 +100,9 @@ function AISalaryPage() {
                             </div>
                           </div>
                           <div>
-                            <span className="text-sm font-medium text-muted-foreground mb-2 block">Hiring Companies</span>
+                            <span className="text-sm font-medium text-muted-foreground mb-2 block">Austin companies with this role</span>
                             <p className="text-sm text-muted-foreground">
-                              {job.hiringCompanies.length} companies including top AI firms in Austin
+                              {job.hiringCompanies.length} companies in our directory
                             </p>
                           </div>
                         </div>
@@ -121,18 +122,18 @@ function AISalaryPage() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
                   <Card className="p-6">
                     <DollarSign className="h-8 w-8 text-primary mb-3" />
-                    <div className="text-3xl font-bold text-primary mb-2">$142k</div>
-                    <div className="text-sm text-muted-foreground">Average AI salary</div>
+                    <div className="text-3xl font-bold text-primary mb-2">$143.6k</div>
+                    <div className="text-sm text-muted-foreground">Software developer avg. pay, Austin (BLS)</div>
                   </Card>
                   <Card className="p-6">
                     <TrendingUp className="h-8 w-8 text-primary mb-3" />
-                    <div className="text-3xl font-bold text-primary mb-2">18.3%</div>
-                    <div className="text-sm text-muted-foreground">YoY salary growth</div>
+                    <div className="text-3xl font-bold text-primary mb-2">$126.8k</div>
+                    <div className="text-sm text-muted-foreground">Data scientist avg. pay, Austin (BLS)</div>
                   </Card>
                   <Card className="p-6">
                     <Briefcase className="h-8 w-8 text-primary mb-3" />
-                    <div className="text-3xl font-bold text-primary mb-2">2,847</div>
-                    <div className="text-sm text-muted-foreground">Open positions</div>
+                    <div className="text-3xl font-bold text-primary mb-2">83,500</div>
+                    <div className="text-sm text-muted-foreground">Computer &amp; math jobs, Austin metro (BLS)</div>
                   </Card>
                 </div>
 
@@ -143,7 +144,7 @@ function AISalaryPage() {
                       <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 mt-0.5">
                         <div className="h-2 w-2 rounded-full bg-primary" />
                       </div>
-                      <span><strong className="text-foreground">Experience level:</strong> Senior roles command 40-60% higher salaries than entry-level positions</span>
+                      <span><strong className="text-foreground">Experience level:</strong> Senior roles pay well above entry-level positions; averages mix every level of experience</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 mt-0.5">
@@ -155,13 +156,13 @@ function AISalaryPage() {
                       <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 mt-0.5">
                         <div className="h-2 w-2 rounded-full bg-primary" />
                       </div>
-                      <span><strong className="text-foreground">Specialization:</strong> NLP and computer vision specialists often earn 10-15% more than generalist ML engineers</span>
+                      <span><strong className="text-foreground">Specialization:</strong> Specialists in areas like NLP and computer vision are in demand; pay varies by company and role</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 mt-0.5">
                         <div className="h-2 w-2 rounded-full bg-primary" />
                       </div>
-                      <span><strong className="text-foreground">Total compensation:</strong> Base salary plus equity, bonuses, and benefits can increase total comp by 20-40%</span>
+                      <span><strong className="text-foreground">Total compensation:</strong> BLS averages are wages only; equity, bonuses and benefits come on top and vary widely</span>
                     </li>
                   </ul>
                 </div>
@@ -192,6 +193,7 @@ function AISalaryPage() {
           </section>
         </main>
 
+        <SourceNote />
         <Footer />
       </div>
     </>

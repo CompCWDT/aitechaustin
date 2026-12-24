@@ -71,9 +71,6 @@ function CompanyPage() {
                         <MapPin className="h-4 w-4" />
                         <span>{company.location}</span>
                       </div>
-                      {company.hiringStatus && (
-                        <Badge className="bg-green-500/10 text-green-700 border-green-500/20">Currently Hiring</Badge>
-                      )}
                     </div>
                   </div>
 
@@ -84,11 +81,6 @@ function CompanyPage() {
                         <ExternalLink className="ml-2 h-4 w-4" />
                       </a>
                     </Button>
-                    {company.hiringStatus && (
-                      <Button asChild variant="outline">
-                        <Link to="/ai-jobs-austin/">View Open Roles</Link>
-                      </Button>
-                    )}
                   </div>
                 </div>
 
@@ -162,7 +154,7 @@ function CompanyPage() {
                       <CardHeader>
                         <Building2 className="h-8 w-8 text-primary mb-2" />
                         <CardTitle className="text-lg">More Companies</CardTitle>
-                        <CardDescription>Browse 190+ AI companies</CardDescription>
+                        <CardDescription>Browse 150+ AI companies</CardDescription>
                       </CardHeader>
                     </Card>
                   </Link>

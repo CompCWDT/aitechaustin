@@ -33,7 +33,7 @@ function AustinAIDirectoryPage() {
     <>
       <Helmet>
         <title>Austin AI Directory | Complete Company Listings - AItechAustin.com</title>
-        <meta name="description" content="Browse the complete directory of AI companies in Austin, Texas. Search and filter 190+ companies by category, location, and services." />
+        <meta name="description" content="Browse the complete directory of AI companies in Austin, Texas. Search and filter 150+ companies by category, location, and services." />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
@@ -98,9 +98,6 @@ function AustinAIDirectoryPage() {
                         <CardHeader>
                           <div className="flex items-start justify-between mb-2">
                             <CardTitle className="text-lg">{company.name}</CardTitle>
-                            {company.hiringStatus && (
-                              <Badge className="bg-green-500/10 text-green-700 border-green-500/20 text-xs">Hiring</Badge>
-                            )}
                           </div>
                           <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
                             <MapPin className="h-3 w-3" />

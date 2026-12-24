@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
+import SourceNote from '@/components/SourceNote.jsx';
 
 function WhyAustinAIHubPage() {
   const advantages = [
@@ -24,7 +25,7 @@ function WhyAustinAIHubPage() {
     {
       icon: Building2,
       title: 'Major company presence',
-      description: 'Google, Oracle, Dell, and 190+ AI companies provide diverse opportunities and ecosystem stability.'
+      description: 'Google, Oracle, Dell, and 150+ AI companies provide diverse opportunities and ecosystem stability.'
     },
     {
       icon: Users,
@@ -34,7 +35,7 @@ function WhyAustinAIHubPage() {
     {
       icon: TrendingUp,
       title: 'Rapid growth',
-      description: '47.2% ecosystem growth rate demonstrates momentum and expanding opportunities across all experience levels.'
+      description: 'Computer and math jobs in the Austin metro grew about 36% from 2018 to 2025, according to the Bureau of Labor Statistics.'
     },
     {
       icon: MapPin,
@@ -124,23 +125,23 @@ function WhyAustinAIHubPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
                   <Card className="p-6">
-                    <div className="text-4xl font-bold text-primary mb-2">47.2%</div>
-                    <div className="text-sm text-muted-foreground mb-4">Year-over-year ecosystem growth</div>
+                    <div className="text-4xl font-bold text-primary mb-2">+36%</div>
+                    <div className="text-sm text-muted-foreground mb-4">Austin computer &amp; math jobs, 2018–2025 (BLS)</div>
                     <p className="text-sm leading-relaxed">
-                      Austin's AI ecosystem has grown faster than most major tech hubs, with new companies and positions added monthly.
+                      From 61,460 computer and math jobs in May 2018 to 83,500 in May 2025 (BLS).
                     </p>
                   </Card>
 
                   <Card className="p-6">
-                    <div className="text-4xl font-bold text-primary mb-2">$142k</div>
-                    <div className="text-sm text-muted-foreground mb-4">Average AI engineer salary</div>
+                    <div className="text-4xl font-bold text-primary mb-2">$143.6k</div>
+                    <div className="text-sm text-muted-foreground mb-4">Software developer avg. pay, Austin (BLS)</div>
                     <p className="text-sm leading-relaxed">
-                      Competitive salaries combined with 30-40% lower cost of living than San Francisco or New York.
+                      Software developers in the Austin metro averaged $143,630 a year in May 2025 (BLS).
                     </p>
                   </Card>
 
                   <Card className="p-6">
-                    <div className="text-4xl font-bold text-primary mb-2">190+</div>
+                    <div className="text-4xl font-bold text-primary mb-2">150+</div>
                     <div className="text-sm text-muted-foreground mb-4">AI companies in Austin</div>
                     <p className="text-sm leading-relaxed">
                       From Fortune 500 enterprises to early-stage startups, diverse opportunities across all AI disciplines.
@@ -148,10 +149,10 @@ function WhyAustinAIHubPage() {
                   </Card>
 
                   <Card className="p-6">
-                    <div className="text-4xl font-bold text-primary mb-2">12.4k</div>
-                    <div className="text-sm text-muted-foreground mb-4">AI professionals working in Austin</div>
+                    <div className="text-4xl font-bold text-primary mb-2">31,960</div>
+                    <div className="text-sm text-muted-foreground mb-4">Software developer jobs, Austin metro (BLS)</div>
                     <p className="text-sm leading-relaxed">
-                      Growing community of machine learning engineers, data scientists, and AI researchers.
+                      Includes 31,960 software developers and 3,730 data scientists in the Austin metro (BLS, May 2025).
                     </p>
                   </Card>
                 </div>
@@ -215,6 +216,7 @@ function WhyAustinAIHubPage() {
           </section>
         </main>
 
+        <SourceNote />
         <Footer />
       </div>
     </>

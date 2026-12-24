@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
+import SourceNote from '@/components/SourceNote.jsx';
 import { getJobBySlug } from '@/data/jobs.js';
 import { getCompanyBySlug } from '@/data/companies.js';
 
@@ -26,19 +27,18 @@ function JobPage() {
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'JobPosting',
-    title: job.title,
+    '@type': 'Occupation',
+    name: job.title,
     description: job.careerPath,
-    baseSalary: {
+    ...(job.blsMeanAnnual ? { estimatedSalary: [{
       '@type': 'MonetaryAmount',
       currency: 'USD',
-      value: {
-        '@type': 'QuantitativeValue',
-        value: job.salaryRange
-      }
-    },
-    jobLocation: {
-      '@type': 'Place',
+      value: job.blsMeanAnnual,
+      description: `BLS mean annual wage for ${job.blsOccupation}, Austin-Round Rock-San Marcos metro, May 2025`
+    }] } : {}),
+    occupationLocation: {
+      '@type': 'City',
+      name: 'Austin, TX',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Austin',
@@ -52,7 +52,7 @@ function JobPage() {
     <>
       <Helmet>
         <title>{`${job.title} Jobs in Austin | Salary & Career Path - AItechAustin.com`}</title>
-        <meta name="description" content={`${job.title} opportunities in Austin, Texas. Salary range: ${job.salaryRange}. Explore career paths, required skills, and hiring companies.`} />
+        <meta name="description" content={`${job.title} opportunities in Austin, Texas. Pay: ${job.salaryRange}. Explore career paths, required skills, and Austin companies with this role.`} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
@@ -81,7 +81,7 @@ function JobPage() {
                     <DollarSign className="h-5 w-5" />
                     <span>{job.salaryRange}</span>
                   </div>
-                  <Badge variant="secondary">{job.hiringCompanies.length} companies hiring</Badge>
+                  <Badge variant="secondary">{job.hiringCompanies.length} Austin companies</Badge>
                 </div>
               </motion.div>
             </div>
@@ -111,7 +111,7 @@ function JobPage() {
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
               <div className="max-w-4xl">
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-2xl font-semibold">Companies hiring for this role</h2>
+                  <h2 className="text-2xl font-semibold">Austin companies with this kind of role</h2>
                   <Button asChild variant="ghost">
                     <Link to="/ai-companies-austin/">
                       View All Companies
@@ -127,7 +127,6 @@ function JobPage() {
                         <CardHeader>
                           <div className="flex items-start justify-between mb-2">
                             <CardTitle className="text-lg">{company.name}</CardTitle>
-                            <Badge className="bg-green-500/10 text-green-700 border-green-500/20 text-xs">Hiring</Badge>
                           </div>
                           <CardDescription className="line-clamp-2 text-sm">
                             {company.description}
@@ -163,7 +162,7 @@ function JobPage() {
                       <CardHeader>
                         <Building2 className="h-8 w-8 text-primary mb-2" />
                         <CardTitle className="text-lg">Companies</CardTitle>
-                        <CardDescription>Browse 190+ AI companies</CardDescription>
+                        <CardDescription>Browse 150+ AI companies</CardDescription>
                       </CardHeader>
                     </Card>
                   </Link>
@@ -182,6 +181,7 @@ function JobPage() {
           </section>
         </main>
 
+        <SourceNote />
         <Footer />
       </div>
     </>

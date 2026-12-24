@@ -15,6 +15,7 @@ import JobPage from './pages/JobPage.jsx';
 import EcosystemOverviewPage from './pages/EcosystemOverviewPage.jsx';
 import WhyAustinAIHubPage from './pages/WhyAustinAIHubPage.jsx';
 import AIIndustryGrowthPage from './pages/AIIndustryGrowthPage.jsx';
+import LegalPage from './pages/LegalPage.jsx';
 
 function App() {
   return (
@@ -34,6 +35,8 @@ function App() {
         <Route path="/ai-tech-austin-overview/" element={<EcosystemOverviewPage />} />
         <Route path="/why-austin-ai-hub/" element={<WhyAustinAIHubPage />} />
         <Route path="/ai-industry-growth-austin/" element={<AIIndustryGrowthPage />} />
+        <Route path="/privacy/" element={<LegalPage kind="privacy" />} />
+        <Route path="/terms/" element={<LegalPage kind="terms" />} />
       </Routes>
     </Router>
   );

@@ -6,7 +6,8 @@
  * {
  *   slug: string (URL-friendly identifier)
  *   title: string (Job title)
- *   salaryRange: string (Salary range)
+ *   salaryRange: string (display text: BLS average for the closest occupation, Austin metro, May 2025)
+ *   blsOccupation / blsMeanAnnual: the BLS occupation used and its mean annual wage (null if none fits)
  *   requiredSkills: string[] (Key skills required)
  *   hiringCompanies: string[] (Company slugs currently hiring)
  *   careerPath: string (Career progression description)
@@ -21,7 +22,9 @@ export const jobs = [
   {
     slug: 'ai-engineer-austin',
     title: 'AI Engineer',
-    salaryRange: '$127,000 - $189,000',
+    salaryRange: '$143,630 avg. (BLS: software developers)',
+    blsOccupation: 'software developers',
+    blsMeanAnnual: 143630,
     requiredSkills: [
       'Python',
       'TensorFlow or PyTorch',
@@ -43,7 +46,9 @@ export const jobs = [
   {
     slug: 'machine-learning-engineer-austin',
     title: 'Machine Learning Engineer',
-    salaryRange: '$134,000 - $197,000',
+    salaryRange: '$143,630 avg. (BLS: software developers)',
+    blsOccupation: 'software developers',
+    blsMeanAnnual: 143630,
     requiredSkills: [
       'Python/R',
       'Deep Learning Frameworks',
@@ -66,7 +71,9 @@ export const jobs = [
   {
     slug: 'data-scientist-austin',
     title: 'Data Scientist',
-    salaryRange: '$118,000 - $172,000',
+    salaryRange: '$126,830 avg. (BLS: data scientists)',
+    blsOccupation: 'data scientists',
+    blsMeanAnnual: 126830,
     requiredSkills: [
       'Python/R/SQL',
       'Statistical Analysis',
@@ -89,7 +96,9 @@ export const jobs = [
   {
     slug: 'nlp-engineer-austin',
     title: 'NLP Engineer',
-    salaryRange: '$141,000 - $203,000',
+    salaryRange: '$144,400 avg. (BLS: computer and information research scientists)',
+    blsOccupation: 'computer and information research scientists',
+    blsMeanAnnual: 144400,
     requiredSkills: [
       'Natural Language Processing',
       'Transformers & LLMs',
@@ -111,7 +120,9 @@ export const jobs = [
   {
     slug: 'ai-product-manager-austin',
     title: 'AI Product Manager',
-    salaryRange: '$146,000 - $214,000',
+    salaryRange: 'No official Austin figure for this role',
+    blsOccupation: null,
+    blsMeanAnnual: null,
     requiredSkills: [
       'Product Strategy',
       'AI/ML Understanding',

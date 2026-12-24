@@ -21,7 +21,7 @@
  * }
  */
 
-export const companies = [
+const rawCompanies = [
   {
     id: 'comp-001',
     slug: 'google-ai-austin',
@@ -2905,7 +2905,31 @@ export const companies = [
 ];
 
 // Helper functions for filtering companies
+// Dec 24, 2026: drop duplicate entries (same slug, or same company name under a second slug).
+// Removed slugs 301 to the kept one (see DUPLICATE_REDIRECTS, used by _tools/prerender.py).
+const _bySlug = new Set();
+const _byName = new Map();
+export const DUPLICATE_REDIRECTS = {};
+// Companies removed after a monthly check (closed, acquired away, left Austin): slug -> 'YYYY-MM-DD reason (source URL)'.
+// Their URLs 301 to the directory (written into .htaccess by _tools/prerender.py).
+export const REMOVED = {};
+export const companies = rawCompanies.filter((c) => {
+  if (REMOVED[c.slug]) return false;
+  if (_bySlug.has(c.slug)) return false;
+  if (_byName.has(c.name)) { DUPLICATE_REDIRECTS[c.slug] = _byName.get(c.name); _bySlug.add(c.slug); return false; }
+  _bySlug.add(c.slug); _byName.set(c.name, c.slug);
+  return true;
+});
+
+// Page groupings (the old filters looked for category names that don't exist, so these pages were empty)
+const GROUPS = {
+  'AI Consulting': ['Enterprise Consulting', 'Consulting', 'AI Development Agency'],
+  'AI Software': ['SaaS', 'Enterprise Software', 'Developer Tools', 'Productivity', 'Legal Tech', 'HR Tech', 'Marketing Tech'],
+};
+
 export const getFeaturedCompanies = () => companies.filter(c => c.featured);
-export const getCompaniesByCategory = (category) => companies.filter(c => c.category === category || c.category.includes(category));
+export const getCompaniesByCategory = (category) => GROUPS[category]
+  ? companies.filter(c => GROUPS[category].includes(c.category))
+  : companies.filter(c => c.category === category || c.category.includes(category));
 export const getHiringCompanies = () => companies.filter(c => c.hiringStatus === true || c.hiringStatus === 'Actively Hiring' || c.hiringStatus === 'Hiring' || c.hiringStatus === 'Hiring for Key Roles' || c.hiringStatus === 'Actively hiring' || c.hiringStatus === 'Active hiring' || c.hiringStatus === 'Steady hiring' || c.hiringStatus === 'Growing team' || c.hiringStatus === 'Periodic hiring' || c.hiringStatus === 'Periodic hiring for engineering and data roles' || c.hiringStatus === 'Steady hiring cycles for data-focused roles' || c.hiringStatus === 'Steady hiring cycles' || c.hiringStatus === 'Hiring for key roles' || c.hiringStatus === 'Hiring (Clearance required)' || c.hiringStatus === 'Actively Hiring (Clearance Preferred)' || c.hiringStatus === 'Growing' || c.hiringStatus === 'CrowdStrike hires consistently in Austin for AI, data, and security engineering roles' || c.hiringStatus === 'Consistent hiring' || c.hiringStatus === 'Consistent hiring cycles' || c.hiringStatus === 'Consistent hiring for specialized engineering roles' || c.hiringStatus === 'Steady hiring (Clearance Required)');
 export const getCompanyBySlug = (slug) => companies.find(c => c.slug === slug);

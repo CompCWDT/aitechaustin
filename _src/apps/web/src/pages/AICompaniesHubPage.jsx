@@ -9,31 +9,31 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
-import { companies, getFeaturedCompanies } from '@/data/companies.js';
+import { companies, getFeaturedCompanies, getCompaniesByCategory } from '@/data/companies.js';
 
 function AICompaniesHubPage() {
   const featuredCompanies = getFeaturedCompanies();
 
   const categories = [
-    { name: 'Top AI Companies', path: '/top-ai-companies-austin/', count: '15+', icon: TrendingUp },
-    { name: 'Full Directory', path: '/austin-ai-directory/', count: '190+', icon: Building2 },
-    { name: 'AI Consulting', path: '/ai-consulting-companies-austin/', count: '23+', icon: Briefcase },
-    { name: 'AI Software', path: '/ai-software-companies-austin/', count: '47+', icon: Building2 }
+    { name: 'Top AI Companies', path: '/top-ai-companies-austin/', count: String(getFeaturedCompanies().length), icon: TrendingUp },
+    { name: 'Full Directory', path: '/austin-ai-directory/', count: String(companies.length), icon: Building2 },
+    { name: 'AI Consulting', path: '/ai-consulting-companies-austin/', count: String(getCompaniesByCategory('AI Consulting').length), icon: Briefcase },
+    { name: 'AI Software', path: '/ai-software-companies-austin/', count: String(getCompaniesByCategory('AI Software').length), icon: Building2 }
   ];
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'AI Companies in Austin',
-    description: 'Comprehensive directory of 190+ AI companies in Austin, Texas',
+    description: 'Comprehensive directory of 150+ AI companies in Austin, Texas',
     url: 'https://aitechaustin.com/ai-companies-austin/'
   };
 
   return (
     <>
       <Helmet>
-        <title>AI Companies in Austin | 190+ Company Directory - AItechAustin.com</title>
-        <meta name="description" content="Explore 190+ AI companies in Austin, Texas. From enterprise giants like Google and Oracle to innovative startups. Find AI consulting, software, and technology companies." />
+        <title>AI Companies in Austin | 150+ Company Directory - AItechAustin.com</title>
+        <meta name="description" content="Explore 150+ AI companies in Austin, Texas. From enterprise giants like Google and Oracle to innovative startups. Find AI consulting, software, and technology companies." />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
@@ -70,7 +70,7 @@ function AICompaniesHubPage() {
                 </h1>
                 
                 <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                  Discover 190+ companies building the future of artificial intelligence in Austin. From enterprise leaders to innovative startups, explore the ecosystem shaping AI in Texas.
+                  Discover 150+ companies building the future of artificial intelligence in Austin. From enterprise leaders to innovative startups, explore the ecosystem shaping AI in Texas.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4">
@@ -144,9 +144,6 @@ function AICompaniesHubPage() {
                         <CardHeader>
                           <div className="flex items-start justify-between mb-2">
                             <CardTitle className="text-xl">{company.name}</CardTitle>
-                            {company.hiringStatus && (
-                              <Badge className="bg-green-500/10 text-green-700 border-green-500/20">Hiring</Badge>
-                            )}
                           </div>
                           <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
                             <MapPin className="h-4 w-4" />

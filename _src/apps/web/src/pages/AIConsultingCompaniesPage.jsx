@@ -74,9 +74,6 @@ function AIConsultingCompaniesPage() {
                         <CardHeader>
                           <div className="flex items-start justify-between mb-2">
                             <CardTitle className="text-xl">{company.name}</CardTitle>
-                            {company.hiringStatus && (
-                              <Badge className="bg-green-500/10 text-green-700 border-green-500/20">Hiring</Badge>
-                            )}
                           </div>
                           <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
                             <MapPin className="h-4 w-4" />

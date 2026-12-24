@@ -1,9 +1,31 @@
-## Pages
-- [AI Companies in Austin | 190+ Company Directory - AItechAustin.com](/aicompanieshub): Explore 190+ AI companies in Austin, Texas. From enterprise giants like Google and Oracle to innovative startups. Find AI consulting, software, and technology companies.
-- [AI Consulting Companies in Austin | Expert AI Services - AItechAustin.com](/aiconsultingcompanies): Find AI consulting companies in Austin, Texas. Expert firms providing AI strategy, implementation, and custom ML development services.
-- [AI Jobs in Austin | Machine Learning & Data Science Careers - AItechAustin.com](/aijobshub): Discover AI job opportunities in Austin, Texas. Explore roles in machine learning, data science, NLP, and AI engineering with competitive salaries.
-- [AI Salary Guide Austin | ML Engineer & Data Scientist Salaries - AItechAustin.com](/aisalary): Explore AI salary ranges in Austin, Texas. Comprehensive compensation data for machine learning engineers, data scientists, NLP engineers, and AI product managers.
-- [AI Software Companies in Austin | AI Development Firms - AItechAustin.com](/aisoftwarecompanies): Discover AI software companies in Austin, Texas. Leading firms building AI-powered applications, platforms, and development tools.
-- [Austin AI Directory | Complete Company Listings - AItechAustin.com](/austinaidirectory): Browse the complete directory of AI companies in Austin, Texas. Search and filter 190+ companies by category, location, and services.
-- [Top AI Companies in Austin | Leading AI Innovators - AItechAustin.com](/topaicompanies): Discover the top AI companies in Austin, Texas. Featuring Google AI, Oracle AI, Dell Technologies, Cloudflare, and other leading innovators in artificial intelligence.
-- [Why Austin is an AI Hub | Tech Ecosystem Advantages - AItechAustin.com](/whyaustinaihub): Discover why Austin has become a major AI hub. Explore the advantages of building an AI career or company in Austin, Texas.
+# AItechAustin.com
+
+> Independent guide to Austin, Texas's AI ecosystem: a directory of AI companies, AI job profiles with official Bureau of Labor Statistics pay data, and ecosystem overviews.
+
+## Main pages
+- [AItechAustin.com - Austin's AI Ecosystem Guide | Companies, Jobs & Insights](https://aitechaustin.com/): Discover Austin's thriving AI ecosystem. Explore 150+ AI companies, 5 AI job profiles, salary guides, and industry growth insights. Your complete guide to AI in Austin, Texas.
+- [AI Companies in Austin | 150+ Company Directory - AItechAustin.com](https://aitechaustin.com/ai-companies-austin/): Explore 150+ AI companies in Austin, Texas. From enterprise giants like Google and Oracle to innovative startups. Find AI consulting, software, and technology companies.
+- [Top AI Companies in Austin | Leading AI Innovators - AItechAustin.com](https://aitechaustin.com/top-ai-companies-austin/): Discover the top AI companies in Austin, Texas. Featuring Google AI, Oracle AI, Dell Technologies, Cloudflare, and other leading innovators in artificial intelligence.
+- [Austin AI Directory | Complete Company Listings - AItechAustin.com](https://aitechaustin.com/austin-ai-directory/): Browse the complete directory of AI companies in Austin, Texas. Search and filter 150+ companies by category, location, and services.
+- [AI Consulting Companies in Austin | Expert AI Services - AItechAustin.com](https://aitechaustin.com/ai-consulting-companies-austin/): Find AI consulting companies in Austin, Texas. Expert firms providing AI strategy, implementation, and custom ML development services.
+- [AI Software Companies in Austin | AI Development Firms - AItechAustin.com](https://aitechaustin.com/ai-software-companies-austin/): Discover AI software companies in Austin, Texas. Leading firms building AI-powered applications, platforms, and development tools.
+- [AI Jobs in Austin | Machine Learning & Data Science Careers - AItechAustin.com](https://aitechaustin.com/ai-jobs-austin/): Discover AI job opportunities in Austin, Texas. Explore roles in machine learning, data science, NLP, and AI engineering with competitive salaries.
+- [AI Salary Guide Austin | ML Engineer & Data Scientist Salaries - AItechAustin.com](https://aitechaustin.com/ai-salary-austin/): Average pay for AI-related roles in Austin, Texas, from official Bureau of Labor Statistics data: software developers $143,630, data scientists $126,830, research scientists $144,400 (May 2025).
+- [Austin AI Tech Ecosystem Overview | Industry Insights - AItechAustin.com](https://aitechaustin.com/ai-tech-austin-overview/): Comprehensive overview of Austin's AI ecosystem. Explore growth metrics, key players, and why Austin is becoming a major AI hub in the United States.
+- [Why Austin is an AI Hub | Tech Ecosystem Advantages - AItechAustin.com](https://aitechaustin.com/why-austin-ai-hub/): Discover why Austin has become a major AI hub. Explore the advantages of building an AI career or company in Austin, Texas.
+- [AI Industry Growth in Austin | Market Trends & Metrics - AItechAustin.com](https://aitechaustin.com/ai-industry-growth-austin/): Austin AI and tech job growth from official BLS data: computer and math jobs, data scientist and software developer pay, and how the market has changed since 2018.
+- [Privacy Policy - AItechAustin.com](https://aitechaustin.com/privacy/): How AItechAustin.com handles visitor information: no accounts, no forms, no ads and no analytics trackers.
+- [Terms of Use - AItechAustin.com](https://aitechaustin.com/terms/): Terms of use for AItechAustin.com, an independent guide to AI companies and careers in Austin, Texas.
+
+## Job profiles
+- [AI Engineer Jobs in Austin | Salary & Career Path - AItechAustin.com](https://aitechaustin.com/jobs/ai-engineer-austin)
+- [Machine Learning Engineer Jobs in Austin | Salary & Career Path - AItechAustin.com](https://aitechaustin.com/jobs/machine-learning-engineer-austin)
+- [Data Scientist Jobs in Austin | Salary & Career Path - AItechAustin.com](https://aitechaustin.com/jobs/data-scientist-austin)
+- [NLP Engineer Jobs in Austin | Salary & Career Path - AItechAustin.com](https://aitechaustin.com/jobs/nlp-engineer-austin)
+- [AI Product Manager Jobs in Austin | Salary & Career Path - AItechAustin.com](https://aitechaustin.com/jobs/ai-product-manager-austin)
+
+## Company profiles
+157 company profiles at https://aitechaustin.com/company/<slug>, all listed on https://aitechaustin.com/austin-ai-directory/ and in https://aitechaustin.com/sitemap.xml.
+
+## Data notes
+Pay and job counts come from the U.S. Bureau of Labor Statistics (OEWS, Austin-Round Rock-San Marcos metro, May 2025). BLS has no separate 'AI' occupations, so the closest official occupations are used.
