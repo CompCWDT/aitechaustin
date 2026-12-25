@@ -30,7 +30,7 @@ ROLE_RULES = [  # first match wins; slugs match data/jobs.js
     ("data-scientist-austin", re.compile(r"\bdata scien|\bresearch scientist|\bapplied scientist|\bstatistic", re.I)),
     ("ai-product-manager-austin", re.compile(r"\bproduct manag|\bproduct lead|\bproduct owner", re.I)),
     ("machine-learning-engineer-austin", re.compile(r"\b(machine learning|ml|mlops|deep learning|computer vision|perception)\b", re.I)),
-    ("ai-engineer-austin", re.compile(r"\b(engineer|developer|architect)\b", re.I)),
+    ("ai-engineer-austin", re.compile(r"\b(engineer\w*|developer|\w*architect)\b", re.I)),
 ]
 
 def get(url):
