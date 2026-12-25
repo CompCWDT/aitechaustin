@@ -23,12 +23,14 @@ AUSTIN = re.compile(r"\baustin\b", re.I)
 AI = re.compile(r"\b(ai|a\.i\.|ml|mlops|llm|llms|genai|machine learning|deep learning|data scien\w*|nlp|natural language|"
                 r"computer vision|perception|research scientist|applied scientist|artificial intelligence|neural|"
                 r"inference|reinforcement learning)\b", re.I)
+NOT_TECH = re.compile(r"\b(marketing|sales|account (executive|manager)|recruit\w*|talent|customer success|counsel|attorney|paralegal|"
+                      r"accountant|finance|hr|people partner|executive assistant|office|copywriter|content)\b", re.I)
 ROLE_RULES = [  # first match wins; slugs match data/jobs.js
     ("nlp-engineer-austin", re.compile(r"\b(nlp|natural language|llm|language model|conversational|speech)\b", re.I)),
     ("data-scientist-austin", re.compile(r"\bdata scien|\bresearch scientist|\bapplied scientist|\bstatistic", re.I)),
     ("ai-product-manager-austin", re.compile(r"\bproduct manag|\bproduct lead|\bproduct owner", re.I)),
     ("machine-learning-engineer-austin", re.compile(r"\b(machine learning|ml|mlops|deep learning|computer vision|perception)\b", re.I)),
-    ("ai-engineer-austin", re.compile(r".", re.I)),
+    ("ai-engineer-austin", re.compile(r"\b(engineer|developer|architect)\b", re.I)),
 ]
 
 def get(url):
@@ -51,6 +53,24 @@ def candidates(c):
             out.append(t)
     return out
 
+BAD_TOKENS = {"example", "test", "demo", "careers", "jobs"}
+norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+
+def board_matches(ats, token, c):
+    """Only accept a board that is really this company's (a generic token can belong to someone else)."""
+    if token in BAD_TOKENS:
+        return False
+    core = norm(re.sub(r"\b(ai|austin|inc|llc|corp|corporation|technologies|labs?|ml)\b", "", c["name"], flags=re.I))
+    if ats == "greenhouse":
+        try:
+            name = get(f"https://boards-api.greenhouse.io/v1/boards/{token}").get("name", "")
+        except Exception:
+            return False
+        n = norm(name)
+        return bool(n) and len(core) >= 4 and (core in n or n in core)
+    # Lever/Ashby don't return a company name: require the token to spell out the company's name
+    return len(token) >= 5 and token == core
+
 def try_board(ats, token):
     try:
         if ats == "greenhouse":
@@ -65,10 +85,10 @@ def try_board(ats, token):
 
 def discover(boards):
     for c in directory():
-        if c["slug"] in boards:
+        if c["slug"] in boards or "example.com" in c["website"]:
             continue
         for token in candidates(c):
-            hit = next((a for a in ("greenhouse", "lever", "ashby") if try_board(a, token)), None)
+            hit = next((a for a in ("greenhouse", "lever", "ashby") if try_board(a, token) and board_matches(a, token, c)), None)
             time.sleep(0.2)
             if hit:
                 boards[c["slug"]] = {"name": c["name"], "ats": hit, "token": token, "found": str(datetime.date.today())}
@@ -94,7 +114,9 @@ def fetch(slug, b):
     for title, loc, url, posted in out:
         if not (title and url and AUSTIN.search(loc) and AI.search(title)):
             continue
-        role = next(s for s, rx in ROLE_RULES if rx.search(title))
+        if NOT_TECH.search(title):
+            continue
+        role = next((s for s, rx in ROLE_RULES if rx.search(title)), "other")  # "other" shows under All only
         jobs.append({"company": b["name"], "slug": slug, "title": title.strip(), "location": loc.strip(" /"), "url": url,
                      "posted": posted, "source": ats, "role": role})
     return jobs
