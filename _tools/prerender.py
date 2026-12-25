@@ -60,11 +60,13 @@ def write_redirects():
     ht = (ROOT / ".htaccess").read_text()
     ht = re.sub(r"# BEGIN duplicate-company redirects.*?# END duplicate-company redirects\n", "", ht, flags=re.S)
     ht = ht.replace("# /company/<slug> and /jobs/<slug>", block + "\n# /company/<slug> and /jobs/<slug>", 1)
+    ht = re.sub(r"\n{3,}", "\n\n", ht)  # don't let reruns pile up blank lines
     (ROOT / ".htaccess").write_text(ht)
 
 def build():
     if not (SRC / "node_modules").exists():
         subprocess.check_call(["npm", "ci", "--no-audit", "--no-fund"], cwd=SRC)
+    shutil.rmtree(DIST, ignore_errors=True)  # vite builds outside its root and keeps old bundles otherwise
     subprocess.check_call(["npm", "run", "build"], cwd=WEB)
 
 class SPA(http.server.SimpleHTTPRequestHandler):

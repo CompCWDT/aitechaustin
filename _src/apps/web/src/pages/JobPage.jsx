@@ -12,6 +12,7 @@ import Footer from '@/components/Footer.jsx';
 import SourceNote from '@/components/SourceNote.jsx';
 import { getJobBySlug } from '@/data/jobs.js';
 import { getCompanyBySlug } from '@/data/companies.js';
+import OpenJobs, { openJobsFor } from '@/components/OpenJobs.jsx';
 
 function JobPage() {
   const { slug } = useParams();
@@ -52,7 +53,7 @@ function JobPage() {
     <>
       <Helmet>
         <title>{`${job.title} Jobs in Austin | Salary & Career Path - AItechAustin.com`}</title>
-        <meta name="description" content={`${job.title} opportunities in Austin, Texas. Pay: ${job.salaryRange}. Explore career paths, required skills, and Austin companies with this role.`} />
+        <meta name="description" content={`${job.title} opportunities in Austin, Texas. Pay: ${job.salaryRange}. Current Austin openings, career paths, required skills and companies to look at.`} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
@@ -81,7 +82,7 @@ function JobPage() {
                     <DollarSign className="h-5 w-5" />
                     <span>{job.salaryRange}</span>
                   </div>
-                  <Badge variant="secondary">{job.hiringCompanies.length} Austin companies</Badge>
+                  {openJobsFor(job.slug).length > 0 && <Badge variant="secondary">{openJobsFor(job.slug).length} open in Austin now</Badge>}
                 </div>
               </motion.div>
             </div>
@@ -107,11 +108,20 @@ function JobPage() {
             </div>
           </section>
 
+          <section className="py-12" id="openings">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="max-w-4xl">
+                <h2 className="text-2xl font-semibold mb-6">Open {job.title} jobs in Austin</h2>
+                <OpenJobs role={job.slug} />
+              </div>
+            </div>
+          </section>
+
           <section className="py-12 bg-muted/30">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
               <div className="max-w-4xl">
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-2xl font-semibold">Austin companies with this kind of role</h2>
+                  <h2 className="text-2xl font-semibold">Austin companies to look at</h2>
                   <Button asChild variant="ghost">
                     <Link to="/ai-companies-austin/">
                       View All Companies

@@ -11,6 +11,7 @@ import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import SourceNote from '@/components/SourceNote.jsx';
 import { getFeaturedJobs } from '@/data/jobs.js';
+import OpenJobs, { openJobsFor } from '@/components/OpenJobs.jsx';
 
 function AIJobsHubPage() {
   const featuredJobs = getFeaturedJobs();
@@ -81,9 +82,17 @@ function AIJobsHubPage() {
             </div>
           </section>
 
+          <section className="py-16" id="openings">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+              <h2 className="text-2xl md:text-3xl font-semibold mb-2">Open AI jobs in Austin</h2>
+              <p className="text-muted-foreground mb-6">Current openings at Austin AI companies, refreshed weekly from their own job boards.</p>
+              <OpenJobs />
+            </div>
+          </section>
+
           <section className="py-20">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-              <h2 className="text-2xl md:text-3xl font-semibold mb-8">Featured job roles</h2>
+              <h2 className="text-2xl md:text-3xl font-semibold mb-8">AI roles: pay, skills and career paths</h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {featuredJobs.map((job, index) => (
@@ -99,7 +108,7 @@ function AIJobsHubPage() {
                         <CardHeader>
                           <div className="flex items-start justify-between mb-2">
                             <CardTitle className="text-xl">{job.title}</CardTitle>
-                            <Badge variant="secondary">{job.hiringCompanies.length} companies</Badge>
+                            {openJobsFor(job.slug).length > 0 && <Badge variant="secondary">{openJobsFor(job.slug).length} open now</Badge>}
                           </div>
                           <div className="flex items-center gap-2 text-sm font-medium text-primary mb-3">
                             <DollarSign className="h-4 w-4" />
@@ -215,30 +224,30 @@ function AIJobsHubPage() {
                 </motion.div>
 
                 <motion.div
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5 }}
-                  className="grid grid-cols-2 gap-4"
+                  className="grid grid-cols-2 gap-3 sm:gap-4 [&>*]:min-w-0"
                 >
-                  <Card className="p-6">
+                  <Card className="p-4 sm:p-6">
                     <TrendingUp className="h-8 w-8 text-primary mb-3" />
-                    <div className="text-3xl font-bold text-primary mb-2">+36%</div>
+                    <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">+36%</div>
                     <div className="text-sm text-muted-foreground">Austin computer &amp; math jobs, 2018–2025 (BLS)</div>
                   </Card>
-                  <Card className="p-6">
+                  <Card className="p-4 sm:p-6">
                     <Briefcase className="h-8 w-8 text-primary mb-3" />
-                    <div className="text-3xl font-bold text-primary mb-2">83,500</div>
+                    <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">83,500</div>
                     <div className="text-sm text-muted-foreground">Computer &amp; math jobs, Austin metro (BLS)</div>
                   </Card>
-                  <Card className="p-6">
+                  <Card className="p-4 sm:p-6">
                     <DollarSign className="h-8 w-8 text-primary mb-3" />
-                    <div className="text-3xl font-bold text-primary mb-2">$143.6k</div>
+                    <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">$143.6k</div>
                     <div className="text-sm text-muted-foreground">Software developer avg. pay, Austin (BLS)</div>
                   </Card>
-                  <Card className="p-6">
+                  <Card className="p-4 sm:p-6">
                     <TrendingUp className="h-8 w-8 text-primary mb-3" />
-                    <div className="text-3xl font-bold text-primary mb-2">150+</div>
+                    <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">150+</div>
                     <div className="text-sm text-muted-foreground">AI companies in our directory</div>
                   </Card>
                 </motion.div>

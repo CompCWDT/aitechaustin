@@ -22,12 +22,6 @@ RewriteCond %{REQUEST_FILENAME} -d
 RewriteCond %{REQUEST_URI} !/$
 RewriteRule ^(.*)$ /$1/ [R=301,L]
 
-
-
-
-
-
-
 # BEGIN duplicate-company redirects (written by _tools/prerender.py)
 RewriteRule ^company/affinipay/?$ /company/affinipay-ai-labs [R=301,L]
 RewriteRule ^company/bazaarvoice/?$ /company/bazaarvoice-ml [R=301,L]

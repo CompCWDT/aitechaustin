@@ -25,3 +25,9 @@ Tem's (Joe Sellas) guide to Austin's AI ecosystem: company directory, AI job/sal
 - Never invent facts, salaries, hiring status, reviews or company details. No competitor-bashing.
 - No Web Design Temecula credit or links to Tem's other brands (unrelated niche site) unless Tem says otherwise.
 - Update sitemap.xml lastmod (and llms.txt for new pages) on changes.
+
+## Open jobs feed (Dec 24, 2026, Tem: "whatever will attract users", update often)
+- /ai-jobs-austin/ (#openings) and each /jobs/<role> page list real current Austin AI/ML openings from directory companies' own public job boards (Greenhouse, Lever, Ashby; no keys). Salary page links to them. Component: src/components/OpenJobs.jsx; data: src/data/openJobs.json (written by _tools/fetch_jobs.py). Austin locations + AI/ML titles only; role buckets match data/jobs.js slugs; apply links go to the company's own posting (rel nofollow). No JobPosting schema (we link out, no full descriptions).
+- The Claude workspace can't reach those job-board hosts, so the weekly run lives in GitHub Actions (.github/workflows/jobs.yml, Mondays 13:17 UTC + manual "Run workflow" with optional discover): fetch_jobs.py, then prerender.py, then commit + push (Hostinger deploys). First run auto-discovers boards into _tools/job-boards.json (slug -> ats/token); fix or add entries by hand there. Big employers on Workday etc. aren't covered; they keep their careers-page links.
+- The old "N companies" badges came from unverified AI-written hiringCompanies lists; they now show live open-job counts instead (hidden when 0). JobPage's company list is headed "Austin companies to look at".
+- prerender.py now clears the Vite dist before building (old bundles were piling up in assets/) and collapses blank lines in .htaccess.

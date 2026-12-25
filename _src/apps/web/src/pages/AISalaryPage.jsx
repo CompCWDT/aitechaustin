@@ -10,6 +10,7 @@ import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import SourceNote from '@/components/SourceNote.jsx';
 import { jobs } from '@/data/jobs.js';
+import { openJobsFor } from '@/components/OpenJobs.jsx';
 
 function AISalaryPage() {
   const jsonLd = {
@@ -100,9 +101,9 @@ function AISalaryPage() {
                             </div>
                           </div>
                           <div>
-                            <span className="text-sm font-medium text-muted-foreground mb-2 block">Austin companies with this role</span>
+                            <span className="text-sm font-medium text-muted-foreground mb-2 block">Open in Austin now</span>
                             <p className="text-sm text-muted-foreground">
-                              {job.hiringCompanies.length} companies in our directory
+                              <Link className="text-primary underline" to={`/jobs/${job.slug}#openings`}>{openJobsFor(job.slug).length ? `${openJobsFor(job.slug).length} current openings` : 'See current openings'}</Link>
                             </p>
                           </div>
                         </div>

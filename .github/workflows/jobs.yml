@@ -1,0 +1,48 @@
+# Weekly: pull current Austin AI/ML openings from directory companies' public job boards
+# (Greenhouse, Lever, Ashby), rebuild the static pages, commit, and push (Hostinger deploys main).
+name: Weekly job openings
+on:
+  schedule:
+    - cron: "17 13 * * 1"   # Mondays 13:17 UTC (6:17 am Pacific)
+  workflow_dispatch:
+    inputs:
+      discover:
+        description: "Also look for job boards for directory companies not yet in _tools/job-boards.json"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: jobs-update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Fetch openings
+        run: |
+          if [ "${{ github.event.inputs.discover }}" = "true" ] || [ ! -s _tools/job-boards.json ] || [ "$(cat _tools/job-boards.json)" = "{}" ]; then
+            python3 _tools/fetch_jobs.py --discover
+          else
+            python3 _tools/fetch_jobs.py
+          fi
+      - name: Rebuild static pages
+        run: python3 _tools/prerender.py
+      - name: Commit and push
+        run: |
+          git config user.name "CompCWDT"
+          git config user.email "noreply@anthropic.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Weekly job openings update ($(date -u +%Y-%m-%d))"
+          git push
