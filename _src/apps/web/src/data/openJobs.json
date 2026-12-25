@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-25",
- "boards": 71,
+ "boards": 33,
  "jobs": [
   {
    "company": "Tenstorrent",
@@ -13,16 +13,6 @@
    "role": "ai-engineer-austin"
   },
   {
-   "company": "Bazaarvoice",
-   "slug": "bazaarvoice-ml",
-   "title": "Senior Product Marketing Manager (AI Innovation)",
-   "location": "New York / New York / Austin",
-   "url": "https://jobs.lever.co/bazaarvoice/d5b880ca-118f-4648-b4f9-a08233c19568",
-   "posted": "2026-12-16",
-   "source": "lever",
-   "role": "ai-engineer-austin"
-  },
-  {
    "company": "DISCO",
    "slug": "disco-legal-ai",
    "title": "Head of AI Engineering - US",
@@ -30,7 +20,7 @@
    "url": "https://www.csdisco.com/careers-listing?gh_jid=8981993002",
    "posted": "2026-12-15",
    "source": "greenhouse",
-   "role": "ai-engineer-austin"
+   "role": "other"
   },
   {
    "company": "Arrive Logistics",
@@ -100,7 +90,7 @@
    "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/4796552007",
    "posted": "2026-12-04",
    "source": "greenhouse",
-   "role": "ai-engineer-austin"
+   "role": "other"
   },
   {
    "company": "Tenstorrent",
@@ -140,7 +130,7 @@
    "url": "https://boards.greenhouse.io/apptronik/jobs/6264814004?gh_jid=6264814004",
    "posted": "2026-11-20",
    "source": "greenhouse",
-   "role": "ai-engineer-austin"
+   "role": "other"
   },
   {
    "company": "Apptronik",
