@@ -1,5 +1,156 @@
 {
- "updated": null,
- "boards": 0,
- "jobs": []
+ "updated": "2026-12-25",
+ "boards": 71,
+ "jobs": [
+  {
+   "company": "Tenstorrent",
+   "slug": "tenstorrent",
+   "title": "Principal Power Systems Architect- AI Accelerator Systems",
+   "location": "Austin, Texas, United States; Santa Clara, California, United States; Toronto, Ontario, Canada",
+   "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5290385007",
+   "posted": "2026-12-17",
+   "source": "greenhouse",
+   "role": "ai-engineer-austin"
+  },
+  {
+   "company": "Bazaarvoice",
+   "slug": "bazaarvoice-ml",
+   "title": "Senior Product Marketing Manager (AI Innovation)",
+   "location": "New York / New York / Austin",
+   "url": "https://jobs.lever.co/bazaarvoice/d5b880ca-118f-4648-b4f9-a08233c19568",
+   "posted": "2026-12-16",
+   "source": "lever",
+   "role": "ai-engineer-austin"
+  },
+  {
+   "company": "DISCO",
+   "slug": "disco-legal-ai",
+   "title": "Head of AI Engineering - US",
+   "location": "Austin, TX",
+   "url": "https://www.csdisco.com/careers-listing?gh_jid=8981993002",
+   "posted": "2026-12-15",
+   "source": "greenhouse",
+   "role": "ai-engineer-austin"
+  },
+  {
+   "company": "Arrive Logistics",
+   "slug": "arrive-logistics",
+   "title": "Senior Data Scientist, Applied ML & Agent Systems",
+   "location": "Austin",
+   "url": "https://job-boards.greenhouse.io/arrivelogistics/jobs/4537720009",
+   "posted": "2026-12-15",
+   "source": "greenhouse",
+   "role": "data-scientist-austin"
+  },
+  {
+   "company": "Arrive Logistics",
+   "slug": "arrive-logistics",
+   "title": "Senior Software Engineer (AI Platform)",
+   "location": "Austin",
+   "url": "https://job-boards.greenhouse.io/arrivelogistics/jobs/4544374009",
+   "posted": "2026-12-15",
+   "source": "greenhouse",
+   "role": "ai-engineer-austin"
+  },
+  {
+   "company": "Graphcore Austin",
+   "slug": "graphcore-austin",
+   "title": "AI Platform Architect",
+   "location": "Austin, Texas, United States",
+   "url": "https://job-boards.greenhouse.io/graphcore/jobs/8949698002",
+   "posted": "2026-12-11",
+   "source": "greenhouse",
+   "role": "ai-engineer-austin"
+  },
+  {
+   "company": "Tenstorrent",
+   "slug": "tenstorrent",
+   "title": "AI Accelerator Architect",
+   "location": "Austin, Texas, United States; Toronto, Ontario, Canada",
+   "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/4361751007",
+   "posted": "2026-12-04",
+   "source": "greenhouse",
+   "role": "ai-engineer-austin"
+  },
+  {
+   "company": "Tenstorrent",
+   "slug": "tenstorrent",
+   "title": "Physical Design Engineer, AI Accelerator IP",
+   "location": "Austin, Texas, United States; Belgrade, Serbia; Toronto, Ontario, Canada",
+   "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5198590007",
+   "posted": "2026-12-04",
+   "source": "greenhouse",
+   "role": "ai-engineer-austin"
+  },
+  {
+   "company": "Tenstorrent",
+   "slug": "tenstorrent",
+   "title": "Physical Design Methodology Engineer, AI HW IP",
+   "location": "Austin, Texas, United States; Belgrade, Serbia; Toronto, Ontario, Canada",
+   "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5198608007",
+   "posted": "2026-12-04",
+   "source": "greenhouse",
+   "role": "ai-engineer-austin"
+  },
+  {
+   "company": "Tenstorrent",
+   "slug": "tenstorrent",
+   "title": "Principal CPU Microarchitect - RISC-V & AI Compute",
+   "location": "Austin, Texas, United States; Santa Clara, California, United States; Toronto, Ontario, Canada",
+   "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/4796552007",
+   "posted": "2026-12-04",
+   "source": "greenhouse",
+   "role": "ai-engineer-austin"
+  },
+  {
+   "company": "Tenstorrent",
+   "slug": "tenstorrent",
+   "title": "Sr. Staff Engineer, AI Datacenter Thermal Management & Control Plane",
+   "location": "Austin, Texas, United States; Santa Clara, California, United States; Toronto, Ontario, Canada",
+   "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5290380007",
+   "posted": "2026-12-04",
+   "source": "greenhouse",
+   "role": "ai-engineer-austin"
+  },
+  {
+   "company": "Tenstorrent",
+   "slug": "tenstorrent",
+   "title": "Sr. Staff High-Speed Communication Architect \u2013 AI Systems",
+   "location": "Austin, Texas, United States; Santa Clara, California, United States; Toronto, Ontario, Canada",
+   "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5290390007",
+   "posted": "2026-12-04",
+   "source": "greenhouse",
+   "role": "ai-engineer-austin"
+  },
+  {
+   "company": "Tenstorrent",
+   "slug": "tenstorrent",
+   "title": "Staff Design Verification Engineer, AI HW",
+   "location": "Austin, Texas, United States; Belgrade, Serbia; Toronto, Ontario, Canada; Z\u00fcrich, Switzerland",
+   "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/4118635007",
+   "posted": "2026-12-04",
+   "source": "greenhouse",
+   "role": "ai-engineer-austin"
+  },
+  {
+   "company": "Apptronik",
+   "slug": "apptronik",
+   "title": "Staff Technical Program Manager, Physical AI",
+   "location": "Austin, Texas",
+   "url": "https://boards.greenhouse.io/apptronik/jobs/6264814004?gh_jid=6264814004",
+   "posted": "2026-11-20",
+   "source": "greenhouse",
+   "role": "ai-engineer-austin"
+  },
+  {
+   "company": "Apptronik",
+   "slug": "apptronik",
+   "title": "Senior Perception Hardware Engineer",
+   "location": "Austin, TX",
+   "url": "https://boards.greenhouse.io/apptronik/jobs/6145262004?gh_jid=6145262004",
+   "posted": "2026-10-28",
+   "source": "greenhouse",
+   "role": "machine-learning-engineer-austin"
+  }
+ ]
 }
